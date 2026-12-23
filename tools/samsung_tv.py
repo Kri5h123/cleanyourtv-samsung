@@ -35,12 +35,33 @@ def probe_tv(ip):
         req = urllib.request.Request(url, headers={"User-Agent": "CleanYourTV/1.0"})
         with urllib.request.urlopen(req, timeout=4.0) as resp:
             data = json.loads(resp.read().decode('utf-8'))
+            if not isinstance(data, dict):
+                data = {}
+
             device = data.get("device", {})
+            if isinstance(device, str):
+                try:
+                    device = json.loads(device)
+                except Exception:
+                    device = {}
+            if not isinstance(device, dict):
+                device = {}
+
             name = device.get("name", "Unknown Samsung TV")
             model = device.get("modelName", device.get("model", "Unknown Model"))
             os_type = device.get("os", "Tizen OS")
             wifi_mac = device.get("wifiMac", "N/A")
-            token_auth = data.get("isSupport", {}).get("tokenAuthSupport", False)
+
+            is_support = data.get("isSupport", {})
+            if isinstance(is_support, str):
+                try:
+                    is_support = json.loads(is_support)
+                except Exception:
+                    is_support = {"tokenAuthSupport": is_support.lower() in ("true", "1", "yes")}
+            if not isinstance(is_support, dict):
+                is_support = {}
+
+            token_auth = str(is_support.get("tokenAuthSupport", False)).lower() in ("true", "1", "yes")
             
             print(f"✅ Found Samsung Smart TV!")
             print(f"   • Device Name:     {name}")
