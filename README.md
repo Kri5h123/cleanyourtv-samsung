@@ -121,7 +121,7 @@ flowchart LR
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/smartjaganrao/cleanhub-tv.git
+git clone https://github.com/smartjaganrao/cleanyourtv-samsung.git
 cd cleanhub-tv
 
 # 2. Probe TV connection on local Wi-Fi
